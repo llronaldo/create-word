@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-surface text-gray-100 antialiased;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-surface-overlay/60 backdrop-blur-xl border border-white/[0.06] rounded-2xl;
+  }
+  .glass-input {
+    @apply bg-surface-overlay/40 backdrop-blur-md border border-white/[0.08] rounded-xl
+           focus:border-accent/50 focus:ring-1 focus:ring-accent/30 outline-none
+           transition-all duration-200;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-accent-glow to-cyan-400 bg-clip-text text-transparent;
+  }
+  .accent-glow {
+    box-shadow: 0 0 40px -10px theme('colors.accent.DEFAULT / 30%');
+  }
+}
