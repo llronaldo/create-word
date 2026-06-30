@@ -106,10 +106,7 @@ export default function HistoryPanel({ onCopy, onToggleFavorite, refreshKey }: P
                 key={hook.id}
                 hook={hook}
                 isFavorite={entry.favorites.includes(hook.id)}
-                onCopy={() => {
-                  navigator.clipboard.writeText(hook.text).catch(() => {});
-                  onCopy(hook.text);
-                }}
+                onCopy={() => onCopy(hook.text)}
                 onToggleFavorite={() => onToggleFavorite(entry.id, hook.id)}
               />
             ))}

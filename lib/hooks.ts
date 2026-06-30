@@ -135,35 +135,3 @@ export function buildUserPrompt(
 
   return prompt;
 }
-
-export const RESPONSE_SCHEMA = {
-  type: 'json_schema' as const,
-  json_schema: {
-    name: 'hooks_response',
-    strict: true,
-    schema: {
-      type: 'object',
-      properties: {
-        hooks: {
-          type: 'array',
-          items: {
-            type: 'object',
-            properties: {
-              id: { type: 'string' },
-              text: { type: 'string' },
-              style: { type: 'string' },
-              score: { type: 'number', minimum: 1, maximum: 10 },
-              reason: { type: 'string' },
-            },
-            required: ['id', 'text', 'style', 'score', 'reason'],
-            additionalProperties: false,
-          },
-          minItems: 10,
-          maxItems: 10,
-        },
-      },
-      required: ['hooks'],
-      additionalProperties: false,
-    },
-  },
-};

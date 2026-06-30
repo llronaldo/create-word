@@ -64,10 +64,7 @@ export default function HookGrid({ hooks, isLoading, favorites, onCopy, onToggle
             key={hook.id}
             hook={hook}
             isFavorite={favorites.includes(hook.id)}
-            onCopy={() => {
-              navigator.clipboard.writeText(hook.text).catch(() => {});
-              onCopy(hook.text);
-            }}
+            onCopy={() => onCopy(hook.text)}
             onToggleFavorite={() => onToggleFavorite(hook.id)}
           />
         ))}

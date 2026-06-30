@@ -22,6 +22,9 @@ export default function Home() {
   const [currentContentType, setCurrentContentType] = useState<ContentType>('video');
   const lastSubmitRef = useRef(0);
 
+  // Empty deps are correct: generateHooks reads no state directly — all inputs come from
+  // params, and it only calls setState setters (setIsLoading, setError, setHooks, etc.).
+  // React guarantees setter identity is stable, so this never goes stale.
   const generateHooks = useCallback(
     async (topic: string, platform: Platform, contentType: ContentType, excludeTexts?: string[]) => {
       // Debounce check

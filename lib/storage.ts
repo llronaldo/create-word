@@ -7,7 +7,14 @@ export function loadHistory(): HistoryEntry[] {
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    return parsed as HistoryEntry[];
+    // Validate shape: filter out malformed entries
+    return (parsed as HistoryEntry[]).filter(
+      (entry) =>
+        entry &&
+        typeof entry === 'object' &&
+        Array.isArray(entry.hooks) &&
+        Array.isArray(entry.favorites)
+    );
   } catch {
     return [];
   }
@@ -57,5 +64,5 @@ export function getFavorites(): HistoryEntry[] {
 }
 
 export function generateId(): string {
-  return `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  return crypto.randomUUID();
 }
